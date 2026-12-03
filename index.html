@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Rubric Evaluator</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Prompt Rubric Evaluator</h1>
+      <p>Version prompts, run deterministic rubric checks, and catch regressions.</p>
+    </div>
+    <div id="modeBadge" class="badge">Checking backend...</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="compare">Compare Runs</button>
+    <button class="tab" data-tab="prompts">Prompt Versions</button>
+    <button class="tab" data-tab="cases">Test Cases</button>
+    <button class="tab" data-tab="sandbox">Quick Rubric Check</button>
+  </nav>
+
+  <main class="container">
+    <div id="alertBox" class="alert hidden"></div>
+
+    <!-- COMPARE RUNS TAB -->
+    <section id="tab-compare" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Regression Comparison</h2>
+          <p>Compare any two evaluation runs on the same task to see score changes per test case.</p>
+        </div>
+        <div class="compare-controls">
+          <label>
+            Baseline
+            <select id="baselineSelect"></select>
+          </label>
+          <label>
+            Candidate
+            <select id="candidateSelect"></select>
+          </label>
+          <button id="compareBtn" class="btn primary" type="button">Compare</button>
+        </div>
+      </div>
+
+      <div id="compareSummary" class="stats-grid"></div>
+      <div id="compareTableWrap"></div>
+
+      <h3 class="subhead">Recent Evaluation Runs</h3>
+      <div id="runsList" class="stack"></div>
+    </section>
+
+    <!-- PROMPT VERSIONS TAB -->
+    <section id="tab-prompts" class="panel hidden">
+      <div class="two-col">
+        <form id="promptForm" class="card">
+          <h2>New Prompt Version</h2>
+          <label>Task Name <input name="taskName" value="ticket-triage" required /></label>
+          <label>Version Label <input name="versionLabel" placeholder="e.g. v3" required /></label>
+          <label>System Prompt
+            <textarea name="systemPrompt" rows="3" placeholder="e.g. Return ONLY valid JSON with no markdown..." required></textarea>
+          </label>
+          <label>User Prompt Template <small>(use <code>{{input}}</code>)</small>
+            <textarea name="userPromptTemplate" rows="3" required>Classify this ticket concisely into category, priority, and nextStep: {{input}}</textarea>
+          </label>
+          <label>Change Note <input name="changeNote" placeholder="What did you change from the previous version?" /></label>
+          <button class="btn primary" type="submit">Save Prompt Version</button>
+        </form>
+
+        <div>
+          <div class="section-head">
+            <h2>Saved Prompts</h2>
+            <label class="inline-check">
+              <input type="checkbox" id="useLiveGemini" />
+              Use Live Gemini API (if key set)
+            </label>
+          </div>
+          <div id="promptsList" class="stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEST CASES TAB -->
+    <section id="tab-cases" class="panel hidden">
+      <div class="two-col">
+        <form id="caseForm" class="card">
+          <h2>Add Test Case</h2>
+          <label>Task Name <input name="taskName" value="ticket-triage" required /></label>
+          <label>Case Title <input name="title" placeholder="e.g. Refund delay escalation" required /></label>
+          <label>Input Text
+            <textarea name="inputText" rows="3" placeholder="Enter sample user input..." required></textarea>
+          </label>
+          <div class="row-2">
+            <label>Expected Format
+              <select name="expectedFormat">
+                <option value="JSON">JSON</option>
+                <option value="TEXT">TEXT</option>
+              </select>
+            </label>
+            <label>Max Words <input type="number" name="maxWords" value="50" min="5" max="2000" /></label>
+          </div>
+          <label>Required Keywords <small>(comma-separated)</small>
+            <input name="requiredKeywords" placeholder="e.g. BILLING, HIGH, refund" />
+          </label>
+          <label>Forbidden Phrases <small>(comma-separated)</small>
+            <input name="forbiddenKeywords" value="As an AI, ```" />
+          </label>
+          <button class="btn primary" type="submit">Add Test Case</button>
+        </form>
+
+        <div>
+          <h2>Evaluation Cases</h2>
+          <div id="casesList" class="stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK RUBRIC CHECK TAB -->
+    <section id="tab-sandbox" class="panel hidden">
+      <form id="scoreForm" class="card narrow">
+        <h2>Evaluate a Single Output</h2>
+        <p>Paste any model response to test how it scores against a case's deterministic rubric.</p>
+        <label>Select Test Case
+          <select id="sandboxCaseSelect" required></select>
+        </label>
+        <label>Model Output
+          <textarea id="sandboxOutput" rows="5" placeholder='e.g. {"category":"BILLING","priority":"HIGH","nextStep":"Trigger refund"}' required></textarea>
+        </label>
+        <button class="btn primary" type="submit">Score Output</button>
+      </form>
+      <div id="sandboxResult" class="card narrow hidden"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
