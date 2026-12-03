@@ -14,7 +14,7 @@
     <groupId>com.dhaman</groupId>
     <artifactId>prompt-rubric-evaluator</artifactId>
     <version>0.1.0-SNAPSHOT</version>
-    <name>Prompt Rubric Evaluator</name>
+    <name>AI Prompt Rubric Evaluator</name>
     <description>Spring Boot tool for versioning prompts, running rubric checks, and comparing prompt regressions.</description>
 
     <properties>

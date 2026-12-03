@@ -1,9 +1,9 @@
-# Prompt Rubric Evaluator
+# AI Prompt Rubric Evaluator
 
 A Java + Spring Boot tool for versioning LLM prompts, scoring outputs against deterministic rubrics, and comparing prompt versions (`v1` vs `v2`) for regressions.
 
 - **Live Demo:** https://kadaridhaman22.github.io/kadari-dhaman-portfolio/prompt-rubric-evaluator/
-- **GitHub Repo:** https://github.com/kadaridhaman22/ai-document-intelligence
+- **GitHub Repo:** https://github.com/kadaridhaman22/ai-prompt-rubric-evaluator
 
 ## Features
 
